@@ -123,7 +123,7 @@ form.addEventListener('submit' , (e)=>{
 
 function eventsToVehicles(divPadre){
 
-    // utilizamos querySelector para capturar el  input y el button que estan dentro del item
+    // utilizamos querySelector para capturar los buttons que estan dentro de divPadre
     const botonAgregar = divPadre.querySelector('.btn-success');
     const botonEliminar = divPadre.querySelector('.btn-danger');
 
@@ -137,7 +137,11 @@ function eventsToVehicles(divPadre){
 
        const newPanel = itemPanel(fotoPanel,nombrePanel,marcaPanel,precioPanel)
 
-       document.querySelector('.panel').appendChild(newPanel);
+        eventsToPanel(newPanel);
+
+       document.querySelector('.panel').appendChild(newPanel);  
+       
+       actualizarTotal();
     });
 
     // evento de eliminar de la de vehiculos
@@ -145,7 +149,6 @@ function eventsToVehicles(divPadre){
         divPadre.remove();
     });
 }
-
 
 
 const panel = document.querySelector('.panel');
@@ -182,7 +185,6 @@ function itemPanel(foto, nombre, marca, precio){
     const btnEliminar = document.createElement('h3');
         btnEliminar.classList.add('btn-original')
         btnEliminar.textContent = 'X'
-        btnEliminar.addEventListener('click', () => divPadrePanel.remove());
 
     // ENSAMBLAMOS TODO EL HTML DEL ITEM DE LA CARD DEL PANEL
 
@@ -196,4 +198,28 @@ function itemPanel(foto, nombre, marca, precio){
     divPadrePanel.appendChild(contInfoPanel);
 
     return divPadrePanel;
+}
+
+
+function eventsToPanel(divPadrePanel){
+ const btnEliminar = divPadrePanel.querySelector('.btn-original');
+
+     // evento de eliminar de la de vehiculos
+    btnEliminar.addEventListener('click', ()=>{
+        divPadrePanel.remove();
+        actualizarTotal();
+    });
+}
+
+function actualizarTotal() {
+    let total = 0;
+    // Recorremos todas las tarjetas del panel
+    const precios = document.querySelectorAll('.panel .tarjeta .cont-info h3:nth-child(3)');
+    precios.forEach(precio => {
+        // quitamos caracteres no numéricos para poder sumar
+        let valor = precio.textContent.replace(/[^0-9]/g, '');
+        total += Number(valor);
+    });
+
+    document.getElementById('total-panel').textContent = "Total: $" + total.toLocaleString();
 }
