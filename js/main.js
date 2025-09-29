@@ -46,7 +46,7 @@ function createVehicle(foto,nombre,marca,modelo,kilometraje,precio){
         modeloCarro.textContent='modelo: ' + modelo
 
     const kilometrajeCarro = document.createElement('h4');
-        kilometrajeCarro.classList.add('card-text')   
+        kilometrajeCarro.classList.add('card-text2')   
         kilometrajeCarro.textContent='km: ' + kilometraje
 
     const precioCarro = document.createElement('h2');
@@ -55,7 +55,6 @@ function createVehicle(foto,nombre,marca,modelo,kilometraje,precio){
 
     const divBotones = document.createElement('div');
         divBotones.classList.add('d-flex' , 'justify-content-between' , 'mt-3');
-
 
     const botonAgregar = document.createElement('button');
         botonAgregar.classList.add('btn', 'btn-success');
@@ -111,6 +110,23 @@ form.addEventListener('submit' , (e)=>{
         const newVehicle = createVehicle(foto,nombre,marca,modelo,kilometraje,precio);
         eventsToVehicles(newVehicle);
         cards.appendChild(newVehicle);  
+
+    // aca va el arreglo
+        const nuevoVehiculo = {
+            foto : foto ,
+            nombre: nombre,
+            marca: marca,
+            modelo: modelo,
+            kilometraje: kilometraje,
+            precio: precio,
+        };
+        // capturamos el arreglo existente en el local storage o lo creamos vacio si no existe preivamente
+        const vehiculosGuardados = JSON.parse(localStorage.getItem('vehiculo')) || [];
+        // agregamos al arreglo cursosGuardados [] el nuevoCurso
+        vehiculosGuardados.push(nuevoVehiculo);
+        // el json.stringify sirve para conver
+        localStorage.setItem('vehiculo' , JSON.stringify(vehiculosGuardados));
+        
         inputFoto.value="";
         inputNombre.value="";
         inputMarca.value="";
@@ -130,12 +146,33 @@ function eventsToVehicles(divPadre){
 
     // cuando le de en agregar
     botonAgregar.addEventListener('click' , ()=>{
+
        const fotoPanel = divPadre.querySelector('img').getAttribute('src');
        const nombrePanel = divPadre.querySelector('.card-title').textContent;
        const marcaPanel = divPadre.querySelector('.card-subtitle' , 'text-muted').textContent;
+       const modeloPanel = divPadre.querySelector('.card-text').textContent;
+       const kilometrajePanel = divPadre.querySelector('.card-text2').textContent;             
        const precioPanel = divPadre.querySelector('.text-success').textContent;
 
-       const newPanel = itemPanel(fotoPanel,nombrePanel,marcaPanel,precioPanel)
+
+    // aca va el arreglo
+        const nuevoCarro = {
+            foto : fotoPanel ,
+            nombre: nombrePanel,
+            marca: marcaPanel,
+            modelo: modeloPanel,
+            kilometraje: kilometrajePanel,
+            precio: precioPanel,
+        };
+        // capturamos el arreglo existente en el local storage o lo creamos vacio si no existe preivamente
+        const carrosGuardados = JSON.parse(localStorage.getItem('carros')) || [];
+        // agregamos al arreglo cursosGuardados [] el nuevoCurso
+        carrosGuardados.push(nuevoCarro);
+        // el json.stringify sirve para conver
+        localStorage.setItem('carros' , JSON.stringify(carrosGuardados));
+
+
+       const newPanel = itemPanel(fotoPanel,nombrePanel,marcaPanel, modeloPanel, kilometrajePanel, precioPanel)
 
         eventsToPanel(newPanel);
 
@@ -159,7 +196,7 @@ carrtio.addEventListener('click' , ()=>{
 })
 
 
-function itemPanel(foto, nombre, marca, precio){
+function itemPanel(foto, nombre, marca, modelo, kilometraje, precio){
 
     const divPadrePanel = document.createElement('div');
         divPadrePanel.classList.add('row' , 'tarjeta');
@@ -178,6 +215,8 @@ function itemPanel(foto, nombre, marca, precio){
 
     const h3Marca = document.createElement('h3');
         h3Marca.textContent = marca;
+
+
 
     const h3Precio = document.createElement('h3');
         h3Precio.textContent = precio
@@ -223,3 +262,27 @@ function actualizarTotal() {
 
     document.getElementById('total-panel').textContent = "Total: $" + total.toLocaleString();
 }
+
+
+document.addEventListener('DOMContentLoaded', () => {
+
+
+    // ESTO SIRVE PARA CUANDO RECARGUE LA PAG, RECONSTRUYA DE UNA VEZ EL PANEL CON LOS VALORES QUE YA TIENE
+    const carrosGuardados = JSON.parse(localStorage.getItem('carros')) || [];
+    carrosGuardados.forEach(carro => {
+        const panelItem = itemPanel(carro.foto, carro.nombre, carro.marca, carro.modelo, carro.kilometraje, carro.precio);
+        eventsToPanel(panelItem);
+        document.querySelector('.panel').appendChild(panelItem);
+    });
+    
+
+    // ESTO SIRVE PARA CUANDO RECARGUE LA PAG, RECONSTRUYA DE UNA VEZ LA CARD DEL VEHICULO CON LOS VALORES QUE YA TIENE    
+    const vehiculosGuardados = JSON.parse(localStorage.getItem('vehiculo')) || [];
+    vehiculosGuardados.forEach(vehiculo => {
+        const cardVehiculo = createVehicle(vehiculo.foto, vehiculo.nombre, vehiculo.marca, vehiculo.modelo, vehiculo.kilometraje, vehiculo.precio);
+        eventsToVehicles(cardVehiculo);
+        document.querySelector('#cont-cardss').appendChild(cardVehiculo);
+    });    
+
+    actualizarTotal();
+});
