@@ -232,7 +232,6 @@ function itemPanel(foto, nombre, marca, modelo, kilometraje, precio){
     contInfoPanel.appendChild(h3Marca);
     contInfoPanel.appendChild(h3Precio);
     contInfoPanel.appendChild(btnEliminar);
-
     divPadrePanel.appendChild(contImgPanel);
     divPadrePanel.appendChild(contInfoPanel);
 

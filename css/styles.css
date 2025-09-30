@@ -1,5 +1,14 @@
 @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
 
+body{
+    background: rgb(255, 255, 255);
+}
+
+.card{
+    border: 1px solid black;
+    border-radius: 30px;
+}
+
 #carrito{
     width: 50px;
     height: 30px;
@@ -7,11 +16,12 @@
     right: 1%;
     top: 10px;
     z-index: 2;
+    background: #67806d;
 }
 
 .panel {
     position: fixed;
-    background: red;
+    background: rgb(255, 255, 255);
     width: 250px;
     height: 100vh;
     top: 0;
@@ -38,7 +48,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: white;
+    background:#f8f9fa;
     border-radius: 8px;
     padding: 8px;
     margin-bottom: 10px;
